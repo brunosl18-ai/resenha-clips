@@ -1,0 +1,8 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resenha Clips Login</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;background:#0e0e12;color:#eee;line-height:1.6}h1{color:#ffa41b}code{display:block;background:#222;padding:12px;border-radius:8px;word-break:break-all;color:#ff2e63}button{background:#ff2e63;color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:16px;cursor:pointer}</style></head><body>
+<h1>Resenha Clips</h1><div id="out"></div>
+<script>
+const p=new URLSearchParams(location.search),o=document.getElementById('out');
+if(p.get('code')){o.innerHTML='<p>Login autorizado! Copie o código abaixo e cole no Resenha Clips:</p><code id="c"></code><p><button onclick="navigator.clipboard.writeText(document.getElementById(\'c\').textContent);this.textContent=\'Copiado!\'">Copiar código</button></p>';document.getElementById('c').textContent=p.get('code');}
+else{o.textContent='Login não concluído: '+(p.get('error_description')||p.get('error')||'nenhum código recebido.');}
+</script></body></html>
